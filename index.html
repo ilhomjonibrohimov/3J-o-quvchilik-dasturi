@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3J Trading Academy - Professional Trading</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800;900&family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --dark-bg: #0a0f1e;
+      --darker-bg: #060913;
+      --white: #ffffff;
+      --blue: #2b7cff;
+      --light-blue: #4a90ff;
+      --gray: #f5f7fa;
+      --text-gray: #64748b;
+      --text-dark: #0f0101;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--darker-bg);
+      color: var(--white);
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 40px;
+    }
+
+    /* Scroll Progress */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--blue), var(--light-blue));
+      z-index: 9999;
+      transition: width 0.1s ease;
+    }
+
+    /* Header */
+    .header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      padding: 20px 0;
+      background: rgba(6, 9, 19, 0.95);
+      backdrop-filter: blur(10px);
+      z-index: 1000;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .header .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo-section {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .logo-badge {
+      width: 60px;
+      height: 70px;
+      background: transparent;
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      border-radius: 0 0 15px 15px;
+      border-top: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding-top: 15px;
+      position: relative;
+    }
+
+    .logo-badge-icon {
+      font-size: 28px;
+      font-weight: 900;
+      margin-bottom: 5px;
+      letter-spacing: -2px;
+    }
+
+    .logo-text-wrapper {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .logo-main {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 4px;
+    }
+
+    .logo-sub {
+      font-size: 10px;
+      letter-spacing: 4px;
+      color: var(--text-gray);
+    }
+
+    .brand-name {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: 1px;
+    }
+
+    .brand-name span {
+      color: var(--blue);
+    }
+
+    /* Hero Section - Exact Match */
+    .hero-hbs {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 120px 0 60px;
+      background: var(--darker-bg);
+      position: relative;
+    }
+
+    .hero-hbs-grid {
+      display: grid;
+      grid-template-columns: 45% 55%;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .hero-image-box {
+      position: center;
+      width: 400px;
+      gap: 30px;
+    }
+
+    .hero-main-image {
+      width: 100%;
+      border-radius: 20px;
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6);
+    }
+
+    .hero-content-box {
+      padding: 0;
+    }
+
+    .brand-title-small {
+      font-size: 52px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      margin-bottom: 5px;
+      color: var(--white);
+      line-height: 1;
+    }
+
+    .brand-title-large {
+      font-size: 52px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--blue);
+      line-height: 1;
+      margin-bottom: 50px;
+    }
+
+    .hero-main-title {
+      font-size: 58px;
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 35px;
+      color: var(--white);
+    }
+
+    .hero-main-title .highlight {
+      color: var(--blue);
+      display: block;
+    }
+
+    .hero-subtitle {
+      font-size: 20px;
+      color: var(--white);
+      line-height: 1.5;
+      margin-bottom: 50px;
+      font-weight: 400;
+    }
+
+    .hero-cta-btn {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--blue), var(--light-blue));
+      color: var(--white);
+      padding: 18px 45px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 17px;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      border: none;
+      cursor: pointer;
+    }
+
+    .hero-cta-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 40px rgba(43, 124, 255, 0.5);
+    }
+
+    /* Features Grid */
+    .features-section {
+      padding: 100px 0;
+      background: var(--dark-bg);
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .section-title {
+      font-size: 42px;
+      font-weight: 800;
+      margin-bottom: 15px;
+    }
+
+    .section-subtitle {
+      font-size: 18px;
+      color: var(--text-gray);
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 30px;
+    }
+
+    .feature-card {
+      background: rgba(255, 255, 255, 0.03);
+      padding: 30px;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      transition: all 0.3s ease;
+    }
+
+    .feature-card:hover {
+      border-color: var(--blue);
+      transform: translateY(-5px);
+      background: rgba(43, 124, 255, 0.05);
+    }
+
+    .feature-title {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: var(--white);
+    }
+
+    .feature-desc {
+      font-size: 15px;
+      color: var(--text-gray);
+      line-height: 1.6;
+    }
+
+    /* VIP Pricing Section */
+    .pricing-section {
+      padding: 100px 0;
+      background: var(--darker-bg);
+    }
+
+    .pricing-container {
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    .pricing-card {
+      background: var(--white);
+      border-radius: 24px;
+      padding: 50px 40px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    }
+
+    .pricing-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .pricing-title {
+      font-size: 42px;
+      font-weight: 900;
+      color: var(--text-dark);
+      margin-bottom: 10px;
+    }
+
+    .pricing-list {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .pricing-item {
+      background: #f8f9fc;
+      padding: 20px 25px;
+      border-radius: 12px;
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+
+    .pricing-item:hover {
+      background: #e8edf7;
+      transform: translateX(5px);
+    }
+
+    .pricing-item.highlight {
+      background: transparent;
+      border: none;
+      padding: 15px 25px;
+    }
+
+    .pricing-item-text {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-dark);
+      line-height: 1.5;
+    }
+
+    .pricing-item.highlight .pricing-item-text {
+      color: var(--blue);
+      font-weight: 700;
+    }
+
+    /* Contact Section */
+    .contact-section {
+      padding: 100px 0;
+      background: var(--dark-bg);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+    }
+
+    .contact-info {
+      display: flex;
+      flex-direction: column;
+      gap: 25px;
+    }
+
+    .contact-item {
+      display: flex;
+      gap: 20px;
+      padding: 25px;
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      transition: all 0.3s ease;
+    }
+
+    .contact-item:hover {
+      transform: translateX(10px);
+      border-left: 4px solid var(--blue);
+    }
+
+    .contact-icon {
+      width: 55px;
+      height: 55px;
+      background: linear-gradient(135deg, var(--blue), var(--light-blue));
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      flex-shrink: 0;
+    }
+
+    .contact-title {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .contact-text {
+      font-size: 14px;
+      color: var(--text-gray);
+    }
+
+    .social-links {
+      display: flex;
+      gap: 12px;
+      margin-top: 15px;
+    }
+
+    .social-link {
+      width: 48px;
+      height: 48px;
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .social-link:hover {
+      background: var(--blue);
+      transform: translateY(-5px);
+    }
+
+    .contact-form {
+      background: rgba(255, 255, 255, 0.03);
+      padding: 40px;
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .form-group {
+      margin-bottom: 25px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .form-input,
+    .form-textarea {
+      width: 100%;
+      padding: 16px 20px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      color: var(--white);
+      font-size: 15px;
+      font-family: inherit;
+      transition: all 0.3s ease;
+    }
+
+    .form-input:focus,
+    .form-textarea:focus {
+      outline: none;
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(43, 124, 255, 0.1);
+    }
+
+    .form-textarea {
+      min-height: 140px;
+      resize: vertical;
+    }
+
+    .submit-btn {
+      width: 100%;
+      background: linear-gradient(135deg, var(--blue), var(--light-blue));
+      color: var(--white);
+      padding: 16px;
+      border: none;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 16px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .submit-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 40px rgba(43, 124, 255, 0.4);
+    }
+
+    /* Animations */
+    [data-anim] {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 0.8s ease;
+    }
+
+    [data-anim].show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive */
+    @media(max-width: 1200px) {
+      .hero-hbs-grid {
+        grid-template-columns: 1fr;
+        gap: 50px;
+      }
+
+      .hero-image-box {
+        order: -1;
+      }
+
+      .hero-main-title {
+        font-size: 48px;
+      }
+
+      .brand-title-small,
+      .brand-title-large {
+        font-size: 42px;
+      }
+    }
+
+    @media(max-width: 1024px) {
+      .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .features-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media(max-width: 768px) {
+      .container {
+        padding: 0 20px;
+      }
+
+      .logo-section {
+        gap: 10px;
+      }
+
+      .logo-badge {
+        width: 50px;
+        height: 60px;
+      }
+
+      .logo-badge-icon {
+        font-size: 22px;
+      }
+
+      .logo-main {
+        font-size: 16px;
+      }
+
+      .brand-name {
+        font-size: 18px;
+      }
+
+      .hero-main-title {
+        font-size: 36px;
+      }
+
+      .brand-title-small,
+      .brand-title-large {
+        font-size: 32px;
+      }
+
+      .hero-subtitle {
+        font-size: 17px;
+      }
+
+      .section-title {
+        font-size: 32px;
+      }
+
+      .pricing-card {
+        padding: 40px 30px;
+      }
+
+      .pricing-title {
+        font-size: 36px;
+      }
+    }
+
+    @media(max-width: 480px) {
+      .hero-main-title {
+        font-size: 28px;
+      }
+
+      .section-title {
+        font-size: 28px;
+      }
+
+      .brand-title-small,
+      .brand-title-large {
+        font-size: 26px;
+      }
+
+      .pricing-card {
+        padding: 30px 20px;
+      }
+
+      .pricing-title {
+        font-size: 32px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Scroll Progress -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- Header -->
+  
+
+  <!-- Hero Section - Exact Match to Design -->
+  <section class="hero-hbs">
+    <div class="container">
+      <div class="hero-hbs-grid">
+        <div class="hero-image-box" data-anim>
+          <img src="IMG_3151.JPG" alt="3J Trading Academy" class="hero-main-image">
+        </div>
+        
+        <div class="hero-content-box" data-anim>
+          <div class="brand-title-small">Ilhomjon Ibrohimov</div>
+          <div class="brand-title-large">3J Shogirtlik Dasturi</div>
+          
+          <h1 class="hero-main-title">
+            </span>
+          </h1>
+          
+          <p class="hero-subtitle">
+           3J Maqsadi; Trading sohasini  aynan  joiz yo'llar bilan o'rganib shogirdlar bilan jamoaviy ishlash
+          </p>
+          
+          <button class="hero-cta-btn" onclick="location.href='bizbilan.html'">
+            Biz bilan bog'laning
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+ 
+
+  <!-- VIP Pricing Section -->
+  <section id="pricing" class="pricing-section">
+    <div class="container">
+      <div class="pricing-container" data-anim>
+        <div class="pricing-card">
+          <div class="pricing-header">
+            <h2 class="pricing-title">3J Dasturi <br>Sizga nimani beradi?</h2>
+          </div>
+          
+          <div class="pricing-list">
+            <div class="pricing-item">
+              <div class="pricing-item-text">Kriptovalyuta</div>
+            </div>
+            
+            <div class="pricing-item">
+              <div class="pricing-item-text">Grafik analiz</div>
+            </div>
+            
+            <div class="pricing-item">
+              <div class="pricing-item-text">Fundamental analiz</div>
+            </div>
+            
+            <div class="pricing-item highlight">
+              <div class="pricing-item-text">40 ta strategiya</div>
+            </div>
+            
+            <div class="pricing-item highlight">
+              <div class="pricing-item-text">Jamoaga qo'shilish imkoniyati</div>
+            </div>
+            
+            <div class="pricing-item highlight">
+              <div class="pricing-item-text">Natijagacha qo'llab-quvvatlash</div>
+            </div>
+            
+            <div class="pricing-item highlight">
+              <div class="pricing-item-text">Amaliy darslar</div>
+            </div>
+            
+            <div class="pricing-item highlight">
+              <div class="pricing-item-text">Online kursga doimiy dostup</div>
+            </div>
+            
+            <div class="pricing-item highlight">
+              <div class="pricing-item-text">Ilhomjon Ibrohimov shaxsiy nazorati</div>
+            </div>
+            
+            <div class="pricing-item highlight">
+              <div class="pricing-item-text">Qadriyatlarga asoslangan treydingda ishlash</div>
+            </div>
+            
+            
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+  <script>
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const href = a.getAttribute('href');
+        if (!href || href === '#') return;
+        const target = document.querySelector(href);
+        if (!target) return;
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+
+    // Scroll progress
+    const progress = document.getElementById('scrollProgress');
+    const updateProgress = () => {
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      const p = h ? (window.scrollY / h) * 100 : 0;
+      progress.style.width = p + '%';
+    };
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    updateProgress();
+
+    // Animations
+    const animated = document.querySelectorAll('[data-anim]');
+    const animObs = new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if (en.isIntersecting) {
+          en.target.classList.add('show');
+          animObs.unobserve(en.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    animated.forEach(n => animObs.observe(n));
+
+    // Form submission
+    document.getElementById('contactForm')?.addEventListener('submit', e => {
+      e.preventDefault();
+      alert('✅ Xabaringiz muvaffaqiyatli yuborildi! Tez orada siz bilan bog\'lanamiz.');
+      e.target.reset();
+    });
+
+    console.log('🚀 3J Trading Academy sayt muvaffaqiyatli yuklandi!');
+  </script>
+</body>
+</html>

@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biz bilan boglaning</title>
+    <script src="style.css"></script>
+</head>
+<body>
+   
+
+    <section id="contact" class="contact-section">
+        <div class="container">  
+            
+            
+    <div class="sarlavha" data-anim>
+          
+          </div>
+          
+          <div class="contact-grid">
+            <div data-anim>
+              <div class="contact-info">
+                <div class="contact-item">
+                  <div class="contact-icon">📷</div>
+                  <div>
+                    <div class="contact-title">Instagram</div>
+                    <div class="contact-text">Instagram sahifamizga yo'l</div>
+                  </div>
+                </div>
+                
+                <div class="contact-item">
+                  <div class="contact-icon">📱</div>
+                  <div>
+                    <div class="contact-title">Telefon</div>
+                    <div class="contact-text">+998 90 123 45 67</div>
+                  </div>
+                </div>
+                
+                <div class="contact-item">
+                  <div class="contact-icon">📍</div>
+                  <div>
+                    <div class="contact-title">Manzil</div>
+                    <div class="contact-text">Bog'i bo'ston 186</div>
+                  </div>
+                </div>
+              </div>
+           
+              <div class="social-links">
+                <a href="https://www.youtube.com/@ilhomjonibrokhimov" class="social-link" title="YouTube">▶️</a>
+                <a href="https://www.instagram.com/ilhomjonibrokhimov/" class="social-link" title="Instagram">📷</a>
+              </div>
+            </div>
+            
+            <div class="contact-form" data-anim>
+              <form id="contactForm">
+                <div class="form-group">
+                  <label class="form-label">Ismingiz</label>
+                  <input type="text" class="form-input" placeholder="Ismingizni kiriting" required>
+                </div>
+                
+                <div class="form-group">
+                  <label class="form-label">Manzilingiz</label>
+                  <input type="text" class="form-input" placeholder="shahar/viloyat" required>
+                </div>
+                
+                <div class="form-group">
+                  <label class="form-label">Telefon Raqamingiz</label>
+                  <input type="tel" class="form-input" placeholder="+998 90 123 45 67" required>
+                </div>
+                
+                <button type="submit" class="submit-btn">Yuborish</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <style>
+         * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --dark-bg: #0a0f1e;
+      --darker-bg: #060913;
+      --white: #ffffff;
+      --blue: #2b7cff;
+      --light-blue: #4a90ff;
+      --gray: #f5f7fa;
+      --text-gray: #64748b;
+      --text-dark: #0f0101;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--darker-bg);
+      color: var(--white);
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 40px;
+    }
+
+    /* Scroll Progress */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--blue), var(--light-blue));
+      z-index: 9999;
+      transition: width 0.1s ease;
+    }
+
+    /* Header */
+    .header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      padding: 20px 0;
+      background: rgba(6, 9, 19, 0.95);
+      backdrop-filter: blur(10px);
+      z-index: 1000;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .header .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo-section {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .logo-badge {
+      width: 60px;
+      height: 70px;
+      background: transparent;
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      border-radius: 0 0 15px 15px;
+      border-top: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding-top: 15px;
+      position: relative;
+    }
+
+    .logo-badge-icon {
+      font-size: 28px;
+      font-weight: 900;
+      margin-bottom: 5px;
+      letter-spacing: -2px;
+    }
+
+    .logo-text-wrapper {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .logo-main {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 4px;
+    }
+
+    .logo-sub {
+      font-size: 10px;
+      letter-spacing: 4px;
+      color: var(--text-gray);
+    }
+
+    .brand-name {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: 1px;
+    }
+
+    .brand-name span {
+      color: var(--blue);
+    }
+
+   
+    /* Contact Section */
+    .contact-section {
+      padding: 100px 0;
+      background: var(--dark-bg);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+    }
+
+    .contact-info {
+      display: flex;
+      flex-direction: column;
+      gap: 25px;
+    }
+
+    .contact-item {
+      display: flex;
+      gap: 20px;
+      padding: 25px;
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      transition: all 0.3s ease;
+    }
+
+    .contact-item:hover {
+      transform: translateX(10px);
+      border-left: 4px solid var(--blue);
+    }
+
+    .contact-icon {
+      width: 55px;
+      height: 55px;
+      background: linear-gradient(135deg, var(--blue), var(--light-blue));
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      flex-shrink: 0;
+    }
+
+    .contact-title {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .contact-text {
+      font-size: 14px;
+      color: var(--text-gray);
+    }
+
+    .social-links {
+      display: flex;
+      gap: 12px;
+      margin-top: 15px;
+    }
+
+    .social-link {
+      width: 48px;
+      height: 48px;
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .social-link:hover {
+      background: var(--blue);
+      transform: translateY(-5px);
+    }
+
+    .contact-form {
+      background: rgba(255, 255, 255, 0.03);
+      padding: 40px;
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .form-group {
+      margin-bottom: 25px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .form-input,
+    .form-textarea {
+      width: 100%;
+      padding: 16px 20px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      color: var(--white);
+      font-size: 15px;
+      font-family: inherit;
+      transition: all 0.3s ease;
+    }
+
+    .form-input:focus,
+    .form-textarea:focus {
+      outline: none;
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(43, 124, 255, 0.1);
+    }
+
+    .form-textarea {
+      min-height: 140px;
+      resize: vertical;
+    }
+
+    .submit-btn {
+      width: 100%;
+      background: linear-gradient(135deg, var(--blue), var(--light-blue));
+      color: var(--white);
+      padding: 16px;
+      border: none;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 16px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .submit-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 40px rgba(43, 124, 255, 0.4);
+    }
+
+    }
+
+    /* Responsive */
+    @media(max-width: 1200px) {
+      .hero-hbs-grid {
+        grid-template-columns: 1fr;
+        gap: 50px;
+      }
+
+      .hero-image-box {
+        order: -1;
+      }
+
+      .hero-main-title {
+        font-size: 48px;
+      }
+
+      .brand-title-small,
+      .brand-title-large {
+        font-size: 42px;
+      }
+    }
+
+    @media(max-width: 1024px) {
+      .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .features-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media(max-width: 768px) {
+      .container {
+        padding: 0 20px;
+      }
+
+      .logo-section {
+        gap: 10px;
+      }
+
+      .logo-badge {
+        width: 50px;
+        height: 60px;
+      }
+
+      .logo-badge-icon {
+        font-size: 22px;
+      }
+
+      .logo-main {
+        font-size: 16px;
+      }
+
+      .brand-name {
+        font-size: 18px;
+      }
+
+      .hero-main-title {
+        font-size: 36px;
+      }
+
+      .brand-title-small,
+      .brand-title-large {
+        font-size: 32px;
+      }
+
+      .hero-subtitle {
+        font-size: 17px;
+      }
+
+      .section-title {
+        font-size: 32px;
+      }
+
+      .pricing-card {
+        padding: 40px 30px;
+      }
+
+      .pricing-title {
+        font-size: 36px;
+      }
+    }
+
+    @media(max-width: 480px) {
+      .hero-main-title {
+        font-size: 28px;
+      }
+
+      .section-title {
+        font-size: 28px;
+      }
+
+      .brand-title-small,
+      .brand-title-large {
+        font-size: 26px;
+      }
+
+      .pricing-card {
+        padding: 30px 20px;
+      }
+
+      .pricing-title {
+        font-size: 32px;
+      }
+    }
+  </style>
+
+
+      </style>
+
+
+
+<script>
+            // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const href = a.getAttribute('href');
+        if (!href || href === '#') return;
+        const target = document.querySelector(href);
+        if (!target) return;
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+
+    // Scroll progress
+    const progress = document.getElementById('scrollProgress');
+    const updateProgress = () => {
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      const p = h ? (window.scrollY / h) * 100 : 0;
+      progress.style.width = p + '%';
+    };
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    updateProgress();
+
+    // Animations
+    const animated = document.querySelectorAll('[data-anim]');
+    const animObs = new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if (en.isIntersecting) {
+          en.target.classList.add('show');
+          animObs.unobserve(en.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    animated.forEach(n => animObs.observe(n));
+
+    // Form submission
+    document.getElementById('contactForm')?.addEventListener('submit', e => {
+      e.preventDefault();
+      alert('✅ Xabaringiz muvaffaqiyatli yuborildi! Tez orada siz bilan bog\'lanamiz.');
+      e.target.reset();
+    });
+
+    console.log('🚀 3J Trading Academy sayt muvaffaqiyatli yuklandi!');
+ </script>
+    </script>
+</body>
+</html>
